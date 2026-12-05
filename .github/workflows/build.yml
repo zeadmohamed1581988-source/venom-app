@@ -44,6 +44,11 @@ jobs:
             pkg: com.venom.madrasa1
             start: madrasa1.html
             icon: madrasa1_cover.png
+          - out: firecar.apk
+            label: "FIRE CAR SOCCER"
+            pkg: com.venom.firecar
+            start: firecar.html
+            icon: venom_icon.png
     runs-on: ubuntu-latest
     steps:
       - name: Get app files
@@ -241,6 +246,10 @@ jobs:
           if [ -f "$A/echo.html" ]; then
             sed -i 's#https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.module.js#./lib/three/build/three.module.js#; s#https://cdn.jsdelivr.net/npm/three@0.146.0/examples/jsm/#./lib/three/examples/jsm/#' "$A/echo.html"
             grep -q "./lib/three/build/three.module.js" "$A/echo.html"
+          fi
+          if [ -f "$A/firecar.html" ]; then
+            sed -i 's#https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.module.js#./lib/three/build/three.module.js#; s#https://cdn.jsdelivr.net/npm/three@0.146.0/examples/jsm/#./lib/three/examples/jsm/#' "$A/firecar.html"
+            grep -q "./lib/three/build/three.module.js" "$A/firecar.html" || echo "WARNING: firecar offline patch did not apply"
           fi
 
       - name: Build APK
